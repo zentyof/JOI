@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOIvpn Mini App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>JOIvpn</h1>
+        <div class="user-info">
+            <p>Привет, <span id="userName">Пользователь</span>!</p>
+            <p>Осталось дней: <span id="daysLeft">0</span></p>
+        </div>
+        <div class="menu">
+            <button class="menu-btn" onclick="showSubscription()">Подписка</button>
+            <button class="menu-btn" onclick="showConfig()">Конфигурация</button>
+            <button class="menu-btn" onclick="showReferral()">Реферальная система</button>
+            <button class="menu-btn" onclick="showInstructions()">Инструкции</button>
+        </div>
+        <div id="content" class="content">
+            <!-- Dynamic content here -->
+        </div>
+    </div>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

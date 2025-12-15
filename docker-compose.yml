@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: joivpn
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  backend:
+    build: ./joivpn-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - joivpn-backend/.env
+    depends_on:
+      - db
+      - redis
+
+  bot:
+    build: ./joivpn-bot
+    env_file:
+      - joivpn-bot/.env
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
