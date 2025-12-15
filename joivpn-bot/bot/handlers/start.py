@@ -11,7 +11,7 @@ class Onboarding(StatesGroup):
 @router.message(Command("start"))
 async def cmd_start(message: types.Message, state: FSMContext):
     keyboard = types.InlineKeyboardMarkup(inline_keyboard=[
-        [types.InlineKeyboardButton(text="Открыть JOIvpn", web_app=types.WebAppInfo(url="https://zentyof.github.io/JOI/joivpn-miniapp/"))],
+        [types.InlineKeyboardButton(text="Открыть JOIvpn", web_app=types.WebAppInfo(url="https://github.com/zentyof/JOI/tree/master/joivpn-miniapp"))],
         [types.InlineKeyboardButton(text="Подписка", callback_data="subscription")]
     ])
     await message.answer("Добро пожаловать в JOIvpn! Используйте Mini App для управления VPN.", reply_markup=keyboard)
